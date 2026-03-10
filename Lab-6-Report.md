@@ -89,3 +89,5 @@ Part 2
   The slowest speed we got the motors to engage at was 23.
 
 # Conclusion
+
+This was one of the first major coding labs. In this we became more familiar with the Arduino IDE platform and how to code in C++. It also gave us exposer to the ultrasonic sensor with its limitations in precision and resolution. 
