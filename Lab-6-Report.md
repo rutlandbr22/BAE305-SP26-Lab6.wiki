@@ -239,20 +239,34 @@ The robot successfully stopped when an object was placed within 10 cm of the ult
 ## Discussion
 
 Part 1
+4a. What is the resolution of this sensing system?
 
-* 4 a. What is the resolution of this sensing system?
-     The smallest measurement we could obtain was 1.68 cm.
+The smallest change in distance measurement observed during testing was approximately 1.68 cm. This represents the smallest detectable change in the sensor reading under our experimental conditions. The resolution of the system is influenced by the timing accuracy of the ultrasonic pulse measurement and the processing resolution of the Arduino microcontroller.
 
-* 4 b. Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
-     At 10 cm it was 10.22 cm. When attempting to move it 1 mm it went from 10.22 cm to 9.91 cm.  Therefore, our resolution collected was roughly 3.1mm
+4b. Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
+
+At a measured distance of 10 cm, the ultrasonic sensor returned a reading of 10.22 cm. When the obstacle was moved approximately 1 mm closer, the measured distance changed to 9.91 cm.
+
+This indicates that the sensor did not respond to the exact 1 mm movement but instead changed by approximately 0.31 cm (3.1 mm). Therefore, the practical measurement precision of the sensor in our setup was approximately 3 mm, meaning the system cannot reliably detect changes smaller than this range.
 
 Part 2
+3. What is the minimum speed number for the motors to move forward?
 
-* 3 What is the minimum speed number for the motors to move forward?
-  The slowest speed we got the motors to engage at was 23.
+The minimum PWM speed value required for the motors to begin rotating was 23. Values lower than this were insufficient to overcome the static friction and internal resistance of the motors, so the motors did not move. Once the PWM signal reached approximately 23, the motors began rotating and were able to move the robot forward.
 
-* 5. Include the code from the distance sensor to make the motors stop when the distance measured is less than 10cm. Demonstrate your code to the instructor.
+### Collision Avoidance Implementation
 
+The ultrasonic distance sensor was integrated into the motor control program so that the robot would automatically stop when an object was detected within 10 cm. The program continuously reads the distance measurement from the ultrasonic sensor. If the measured distance is less than 10 cm, the program immediately stops both motors to prevent a collision.
+
+Example logic used in the program:
+
+if(distance < 10){
+
+    stopMotors();
+
+}
+
+This demonstrates how sensor input can be used to control actuator behavior, allowing the robot to respond to its environment in real time.
 ### Arduino Code – Annotated
 /* 
 Lab Step 3 - Remote Control Robot (SparkFun Circuit 5B Modified)
