@@ -17,11 +17,13 @@ The outcome was a functioning robotic control system that read distance data and
 # Methods/Tests
 
 ## Equipment Used
-* A Computer running Arduino IDE
-* RedBoard
-* Ultrasonic sensor
-* Two motors
-* Motor Driver
+* Computer running Arduino IDE
+* SparkFun Inventor’s Kit
+* SparkFun RedBoard (Arduino compatible)
+* HC-SR04 ultrasonic sensor
+* TB6612FNG motor driver
+* Two DC motors
+* Breadboard and jumper wires
 
 ## Tasks
 * Familiarize yourself with the use of an ultrasonic sensor in a distance-measuring
