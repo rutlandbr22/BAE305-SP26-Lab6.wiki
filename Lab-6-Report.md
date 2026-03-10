@@ -81,7 +81,7 @@ Part 1
      At 10 cm it was 10.22 cm. When attempting to move it 1 mm it went from 10.22 cm to 9.91 cm.  Therefore, our resolution collected was roughly 3.1mm
 
 Part 2
-*3 What is the minimum speed number for the motors to move forward?
+* 3 What is the minimum speed number for the motors to move forward?
   The slowest speed we got the motors to engage at was 23.
 
 # Conclusion
