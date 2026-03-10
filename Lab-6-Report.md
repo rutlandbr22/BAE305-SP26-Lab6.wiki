@@ -79,8 +79,11 @@ The program continuously reads the distance measured by the ultrasonic sensor. I
 read distance
 
 if distance < 10 cm
+
     stop motors
+
 else
+
     continue moving
 
 ### Arduino Code - Original:
