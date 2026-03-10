@@ -35,19 +35,15 @@ movement of two motors.
 ### Ultrasonic Sensor Setup
 
 The HC-SR04 ultrasonic sensor was connected to the RedBoard to measure distance. The sensor works by sending ultrasonic pulses and measuring the time required for the signal to reflect off an object and return to the sensor. The travel time of the signal is used to calculate the distance between the sensor and the object.
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Sensor Pin | RedBoard Pin
--- | --
-VCC | 5V
-GND | GND
-TRIG | Pin 7
-ECHO | Pin 6
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+> * Chart:
+
+<img width="632" height="322" alt="Screenshot 2026-03-09 213811" src="https://github.com/user-attachments/assets/5d30d280-e456-4c21-9c31-c6fa694412ae" />
+
+> * Diagram:
+
+![IMG_8668](https://github.com/user-attachments/assets/9aa8071a-7c75-4728-966d-7b655619a02d)
+
 
 ## Procedures
 1. Connect the ultrasonic sensor HC-SR04 as shown in Figure 2.
