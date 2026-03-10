@@ -293,11 +293,9 @@ void setup() {
 
 // ===================== LOOP =====================
 void loop() {
-
   // This variable would normally check a hardware switch
   // Here it is forced TRUE so the robot always accepts commands
   bool isOn = true;
-
   // If robot is turned off, stop motors
   if (!isOn) {
     stopMotors();
