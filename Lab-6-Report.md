@@ -309,7 +309,6 @@ void loop() {
 
     // Read the full command line entered by the user
     String line = Serial.readStringUntil('\n');
-
     // Remove whitespace characters
     line.trim();
 
