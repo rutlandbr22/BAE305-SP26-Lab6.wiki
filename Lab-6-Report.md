@@ -303,10 +303,8 @@ void loop() {
     stopMotors();
     return;
   }
-
   // Check if the user typed a command in the serial monitor
   if (Serial.available()) {
-
     // Read the full command line entered by the user
     String line = Serial.readStringUntil('\n');
     // Remove whitespace characters
