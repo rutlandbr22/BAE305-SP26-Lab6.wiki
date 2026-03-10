@@ -158,6 +158,7 @@ analogWrite(PWMA, abs(motorSpeed)); }
 void leftMotor(int motorSpeed) { if (motorSpeed > 0) { digitalWrite(BIN1, HIGH); digitalWrite(BIN2, LOW); } else if (motorSpeed < 0) { digitalWrite(BIN1, LOW); digitalWrite(BIN2, HIGH); } else { digitalWrite(BIN1, LOW); digitalWrite(BIN2, LOW); }
 
 analogWrite(PWMB, abs(motorSpeed)); }
+
 ## Procedures
 
 1. Connect the ultrasonic sensor HC-SR04 as shown in Figure 2.
@@ -201,7 +202,37 @@ measured is less than 10cm. Demonstrate your code to the instructor
 # Results & Discussion
 
 ## Results 
-We were able to build a circuit that first was able to tell us the distance from the ultrasonic sensor. We drove the motor in the directions: forward, backwards, left, and right at three different speeds: slow, medium, and fast. Finally, it was able to stop the motors when an object was sensed at 10 cm or less.
+
+### Distance Sensor Testing
+
+Distance measurements were tested using a ruler.
+
+> * Chart 3:
+<img width="690" height="251" alt="Screenshot 2026-03-09 224411" src="https://github.com/user-attachments/assets/e59e686e-62c3-4fe9-bf47-38ea6c1412fa" />
+
+The sensor readings closely matched the measured distances.
+
+### Motor Testing
+
+The motors responded correctly to serial commands.
+
+> * Chart 4: 
+
+<img width="645" height="256" alt="Screenshot 2026-03-09 225222" src="https://github.com/user-attachments/assets/82f68697-e5c9-40ed-ad00-f6a203c87a46" />
+
+Minimum speed required for motor movement:
+
+~60 PWM
+
+Below this value, the motors did not rotate due to insufficient torque.
+
+### Obstacle Detection Test
+
+The robot successfully stopped when an object was placed within 10 cm of the ultrasonic sensor.
+
+> * Chart 5: 
+
+<img width="657" height="147" alt="Screenshot 2026-03-09 225354" src="https://github.com/user-attachments/assets/9c94f9c2-15f2-4c6e-b239-7d07d31e20be" />
 
 ## Discussion
 
