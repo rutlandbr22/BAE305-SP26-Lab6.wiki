@@ -83,8 +83,78 @@ if distance < 10 cm
 else
     continue moving
 
-### Arduino Code:
+### Arduino Code - Original:
 
+/* Lab Step 3 - Remote Control Robot (SparkFun Circuit 5B Modified)
+
+Send commands through Serial Monitor to control BOTH motors with three different speeds.
+
+Commands examples: f slow f med f fast b slow l med r fast stop
+
+RIGHT motor (Motor A) AIN1 = 13 AIN2 = 12 PWMA = 11
+
+LEFT motor (Motor B) BIN1 = 8 BIN2 = 9 PWMB = 10 */
+
+// -------- MOTOR PIN DEFINITIONS --------
+
+// Right motor (Motor A) const int AIN1 = 13; const int AIN2 = 12; const int PWMA = 11;
+
+// Left motor (Motor B) const int BIN1 = 8; const int BIN2 = 9; const int PWMB = 10;
+
+// Optional switch (move if using ultrasonic sensor) int switchPin = 7;
+
+// Stores current speed value int currentSpeed = 0;
+
+// ===================== SETUP ===================== void setup() { pinMode(switchPin, INPUT_PULLUP);
+
+// Motor pins as outputs pinMode(AIN1, OUTPUT); pinMode(AIN2, OUTPUT); pinMode(PWMA, OUTPUT);
+
+pinMode(BIN1, OUTPUT); pinMode(BIN2, OUTPUT); pinMode(PWMB, OUTPUT);
+
+Serial.begin(9600);
+
+Serial.println("Serial Motor Control Ready"); Serial.println("Commands:"); Serial.println("f slow | f med | f fast"); Serial.println("b slow | l med | r fast"); Serial.println("stop"); }
+
+// ===================== LOOP ===================== void loop() { // change to digitalRead(switchPin)==LOW if using switch bool isOn = true;
+
+if (!isOn) { stopMotors(); return; }
+
+// Read serial input if (Serial.available()) { String line = Serial.readStringUntil('\n'); line.trim();
+
+if (line.length() == 0) return;
+
+handleCommand(line);
+} }
+
+// ===================== COMMAND HANDLER ===================== void handleCommand(String line) { line.toLowerCase();
+
+if (line == "stop") { stopMotors(); Serial.println("Stopped"); return; }
+
+int spaceIndex = line.indexOf(' '); if (spaceIndex == -1) { Serial.println("Use format: f slow"); return; }
+
+String dir = line.substring(0, spaceIndex); String spd = line.substring(spaceIndex + 1); spd.trim();
+
+int pwm = speedWordToPWM(spd);
+
+if (pwm < 0) { Serial.println("Speed must be slow, med, or fast"); return; }
+
+currentSpeed = pwm;
+
+if (dir == "f") { rightMotor(currentSpeed); leftMotor(currentSpeed); Serial.println("Forward"); } else if (dir == "b") { rightMotor(-currentSpeed); leftMotor(-currentSpeed); Serial.println("Backward"); } else if (dir == "l") { rightMotor(currentSpeed); leftMotor(-currentSpeed); Serial.println("Left Turn"); } else if (dir == "r") { rightMotor(-currentSpeed); leftMotor(currentSpeed); Serial.println("Right Turn"); } else { Serial.println("Direction must be f, b, l, or r"); } }
+
+// ===================== SPEED SETTINGS ===================== int speedWordToPWM(String spd) { if (spd == "slow") return 90; if (spd == "med") return 170; if (spd == "fast") return 255;
+
+return -1; }
+
+// ===================== MOTOR FUNCTIONS ===================== void stopMotors() { rightMotor(0); leftMotor(0); }
+
+void rightMotor(int motorSpeed) { if (motorSpeed > 0) { digitalWrite(AIN1, HIGH); digitalWrite(AIN2, LOW); } else if (motorSpeed < 0) { digitalWrite(AIN1, LOW); digitalWrite(AIN2, HIGH); } else { digitalWrite(AIN1, LOW); digitalWrite(AIN2, LOW); }
+
+analogWrite(PWMA, abs(motorSpeed)); }
+
+void leftMotor(int motorSpeed) { if (motorSpeed > 0) { digitalWrite(BIN1, HIGH); digitalWrite(BIN2, LOW); } else if (motorSpeed < 0) { digitalWrite(BIN1, LOW); digitalWrite(BIN2, HIGH); } else { digitalWrite(BIN1, LOW); digitalWrite(BIN2, LOW); }
+
+analogWrite(PWMB, abs(motorSpeed)); }
 ## Procedures
 
 1. Connect the ultrasonic sensor HC-SR04 as shown in Figure 2.
@@ -147,7 +217,7 @@ Part 2
 
 * 5. Include the code from the distance sensor to make the motors stop when the distance measured is less than 10cm. Demonstrate your code to the instructor.
 
-Annotated Arduino Code – Motor Control Program
+### Arduino Code – Annotated
 /* 
 Lab Step 3 - Remote Control Robot (SparkFun Circuit 5B Modified)
 
