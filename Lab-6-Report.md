@@ -8,9 +8,11 @@ Welcome to the BAE305-SP26-Lab5 wiki!
 * Tom Beresnyak
 
 # Introduction
-In this lab, we set up a circuit to control two motors while using the ultrasonic sensor. This was done to start the process of building a robot on wheels that could detect obstacles to avoid collisions.
+The purpose of this laboratory exercise was to develop a basic robotic system capable of sensing obstacles and controlling motor movement to avoid collisions. This was accomplished using an HC-SR04 ultrasonic distance sensor, a motor driver (TB6612FNG), two DC motors, and a SparkFun RedBoard programmed through the Arduino IDE. The ultrasonic sensor measures the distance to nearby objects by emitting ultrasonic waves and measuring the time it takes for the signal to return.
 
-## Project Goals:
+During this lab, the ultrasonic sensor was first tested independently to measure distance and evaluate its resolution and precision. The system was then expanded by integrating a motor driver to control two motors. Finally, both systems were combined to develop an algorithm that stops the robot when an obstacle is detected within 10 cm.
+
+The outcome was a functioning robotic control system that read distance data and automatically stopped the motor when an object was detected too close to the sensor.
 
 # Methods/Tests
 
