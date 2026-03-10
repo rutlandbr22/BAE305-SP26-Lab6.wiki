@@ -31,6 +31,8 @@ movement of two motors.
 
 ## Procedures
 1. Connect the ultrasonic sensor HC-SR04 as shown in Figure 2.
+<img width="338" height="107" alt="lab 6 part 1" src="https://github.com/user-attachments/assets/3c6af9e1-8720-4fa4-b645-9d8e4a032fa0" />
+
 2. Connect the RedBoard to the computer and start the Arduino IDE on the computer.
 3. Program an algorithm to read the distance from the sensor and send the value over serial
 communications. You can use the instructions in
@@ -48,7 +50,10 @@ Page 4 of 5
 Part 2- Move it
 1. Move the ultrasonic sensor connections on the RedBoard to pins 7 and 6. Connect the
 RedBoard, the Motor Driver, and the Motors as shown in Figure 3 (you do not need to
-include the sliding switch circuit).
+include 
+<img width="398" height="344" alt="lab 6 part 2" src="https://github.com/user-attachments/assets/9aba7e4a-8fbb-49a1-bd9e-bc9c153c9a68" />
+the sliding switch circuit).
+
 2. Use the code shown in https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-
 experiment-guide---v40/circuit-5b-remote-controlled-robot to test the wiring of the motors
 making sure both motors move correctly.
