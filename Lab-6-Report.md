@@ -159,6 +159,8 @@ void leftMotor(int motorSpeed) { if (motorSpeed > 0) { digitalWrite(BIN1, HIGH);
 
 analogWrite(PWMB, abs(motorSpeed)); }
 
+Also can be found within the Code tab for this repository for Lab 6.
+
 ## Procedures
 
 1. Connect the ultrasonic sensor HC-SR04 as shown in Figure 2.
