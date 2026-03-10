@@ -40,12 +40,53 @@ The HC-SR04 ultrasonic sensor was connected to the RedBoard to measure distance.
 
 <img width="632" height="322" alt="Screenshot 2026-03-09 213811" src="https://github.com/user-attachments/assets/5d30d280-e456-4c21-9c31-c6fa694412ae" />
 
-> * Diagram:
+> * Diagram 1:
 
 ![IMG_8668](https://github.com/user-attachments/assets/9aa8071a-7c75-4728-966d-7b655619a02d)
 
+### Motor Driver Setup
+
+The TB6612FNG motor driver was used to control the speed and direction of the two motors. The motor driver acts as an H-Bridge, allowing the Arduino to control motors that require higher current than the microcontroller can supply directly.
+
+> * Diagram 2:
+
+![IMG_8669](https://github.com/user-attachments/assets/f7d52750-902a-4c9e-a7ae-50334c0991b8)
+
+### Motor Speed Control
+
+The motors were programmed to run at three different speeds using PWM signals.
+
+> * Chart 2:
+
+<img width="618" height="210" alt="Screenshot 2026-03-09 223340" src="https://github.com/user-attachments/assets/ac3cb9b2-74f8-4435-a5f9-9daa9aeff614" />
+
+Commands were sent through the serial monitor to control motor movement.
+
+The robot was tested for:
+* forward movement
+* turning left
+* turning right
+* backward movement
+
+### Collision Avoidance Algorithm
+
+The ultrasonic distance sensor was integrated with the motor control program to create a basic collision avoidance system.
+
+The program continuously reads the distance measured by the ultrasonic sensor. If the measured distance is less than 10 cm, the motors immediately stop.
+
+> * Pseudo Logic:
+
+read distance
+
+if distance < 10 cm
+    stop motors
+else
+    continue moving
+
+### Arduino Code:
 
 ## Procedures
+
 1. Connect the ultrasonic sensor HC-SR04 as shown in Figure 2.
 <img width="338" height="107" alt="lab 6 part 1" src="https://github.com/user-attachments/assets/3c6af9e1-8720-4fa4-b645-9d8e4a032fa0" />
 
@@ -63,10 +104,10 @@ distance-sensor)
 
 Part 2- Move it
 1. Move the ultrasonic sensor connections on the RedBoard to pins 7 and 6. Connect the
-RedBoard, the Motor Driver, and the Motors as shown in Figure 3 (you do not need to
-include 
+RedBoard, the Motor Driver, and the Motors, as shown in Figure 3 (you do not need to
+include the sliding switch circuit)
+
 <img width="398" height="344" alt="lab 6 part 2" src="https://github.com/user-attachments/assets/9aba7e4a-8fbb-49a1-bd9e-bc9c153c9a68" />
-the sliding switch circuit).
 
 2. Use the code shown in https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-
 experiment-guide---v40/circuit-5b-remote-controlled-robot to test the wiring of the motors
@@ -75,6 +116,7 @@ making sure both motors move correctly.
 serial port to move both motors with at least 3 different speeds (slow, medium, fast).
 Document all code.
 Questions: What is the minimum speed number for the motors to move forward?
+
 4. Test the program by making the motors move as if the robot were turning right, turning left,
 and going backward at any speed.
 Figure 3. Two Motor Connection (https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---
@@ -82,15 +124,11 @@ v40/circuit-5b-remote-controlled-robot)
 
 5. Include the code from the distance sensor to make the motors stop when the distance
 measured is less than 10cm. Demonstrate your code to the instructor
+
 # Results & Discussion
 
 ## Results 
 We were able to build a circuit that first was able to tell us the distance from the ultrasonic sensor. We drove the motor in the directions: forward, backwards, left, and right at three different speeds: slow, medium, and fast. Finally, it was able to stop the motors when an object was sensed at 10 cm or less.
-
-
-### Graphs
-
-
 
 ## Discussion
 
@@ -385,4 +423,8 @@ void leftMotor(int motorSpeed) {
 
 # Conclusion
 
-This was one of the first major coding labs. In this, we became more familiar with the Arduino IDE platform and how to code in C++. It was a fun exercise in coupling the real-world engagement, the motors, to a basic UI for a more practical use in a larger system. The lab also gave us exposure to the ultrasonic sensor with its limitations in precision and resolution. 
+This laboratory exercise demonstrated how sensors and actuators can be integrated to create a basic robotic control system. An HC-SR04 ultrasonic sensor was used to measure distance and detect obstacles, while a motor driver allowed control of two motors through the Arduino RedBoard.
+
+By combining these components, a collision-avoidance algorithm was successfully developed. The robot was able to measure distance, process sensor data, and automatically stop when an obstacle was detected within 10 cm.
+
+This lab illustrated how sensing and mobility systems work together in robotics applications. These concepts are fundamental in modern autonomous systems such as self-driving vehicles, mobile robots, and industrial automation.
