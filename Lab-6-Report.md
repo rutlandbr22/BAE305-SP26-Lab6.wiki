@@ -90,4 +90,4 @@ Part 2
 
 # Conclusion
 
-This was one of the first major coding labs. In this we became more familiar with the Arduino IDE platform and how to code in C++. It also gave us exposer to the ultrasonic sensor with its limitations in precision and resolution. 
+This was one of the first major coding labs. In this we became more familiar with the Arduino IDE platform and how to code in C++. It was a fun exercise in coupling the real-world engagement, the motors, to a basic UI for a more practical use in a larger system. The lab also gave us exposer to the ultrasonic sensor with its limitations in precision and resolution. 
