@@ -68,7 +68,7 @@ measured is less than 10cm. Demonstrate your code to the instructor
 # Results & Discussion
 
 ## Results 
-
+We were able to build a circuit that first was able to tell us a distance from the ultrasonic sensor. The we drove the motor in the directions: forward, backwards, left, and right at three different speeds: slow, medium, and fast. Finally, it was able to stop the motors when an object was sensed at 10 cm or less.
 ### Graphs
 
 
