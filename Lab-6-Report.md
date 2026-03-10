@@ -30,7 +30,41 @@ movement of two motors.
 
 
 ## Procedures
-
+1. Connect the ultrasonic sensor HC-SR04 as shown in Figure 2.
+2. Connect the RedBoard to the computer and start the Arduino IDE on the computer.
+3. Program an algorithm to read the distance from the sensor and send the value over serial
+communications. You can use the instructions in
+https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-
+7cabe1 for guidance.
+4. Use the ruler provided to test your algorithm.
+a. What is the resolution of this sensing system?
+b. Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
+Figure 2. Connection of the HC-SR04 Ultrasonic Sensor to the RedBoard
+(https://learn.sparkfun.com/tutorial/sparkfun-inventors-kit-experiment-guide---v40/circuit-3b-
+distance-sensor)
+Lab 6 - Sensing and Mobility
+BAE 305
+Page 4 of 5
+Part 2- Move it
+1. Move the ultrasonic sensor connections on the RedBoard to pins 7 and 6. Connect the
+RedBoard, the Motor Driver, and the Motors as shown in Figure 3 (you do not need to
+include the sliding switch circuit).
+2. Use the code shown in https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-
+experiment-guide---v40/circuit-5b-remote-controlled-robot to test the wiring of the motors
+making sure both motors move correctly.
+3. Use the code from step 2 for guidance and modify it such that you can send commands via
+serial port to move both motors with at least 3 different speeds (slow, medium, fast).
+Document all code.
+Questions: What is the minimum speed number for the motors to move forward?
+4. Test the program by making the motors move as if the robot were turning right, turning left,
+and going backward at any speed.
+Figure 3. Two Motor Connection (https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---
+v40/circuit-5b-remote-controlled-robot)
+Lab 6 - Sensing and Mobility
+BAE 305
+Page 5 of 5
+5. Include the code from the distance sensor to make the motors stop when the distance
+measured is less than 10cm. Demonstrate your code to the instructor
 # Results & Discussion
 
 ## Results 
@@ -40,5 +74,14 @@ movement of two motors.
 
 
 ## Discussion
+Part 1
+* 4 a. What is the resolution of this sensing system?
+     The smallest measurement we could obtain was 1.68 cm.
+*4 b. Try to move your obstacle by a millimeter and determine qualitatively how precise it is.
+     At 10 cm it was 10.22 cm. When attempting to move it 1 mm it went from 10.22 cm to 9.91 cm.  Therefore, our resolution collected was roughly 3.1mm
+
+Part 2
+*3 What is the minimum speed number for the motors to move forward?
+  The slowest speed we got the motors to engage at was 23.
 
 # Conclusion
